@@ -101,7 +101,8 @@ class TestSeoPages(unittest.TestCase):
         self.assertIn("<loc>https://fedwatcher.ellep.it/statements/2024-06-12/</loc><lastmod>2026-12-02</lastmod>", sitemap)
 
         home = (self.out / "index.html").read_text(encoding="utf-8")
-        self.assertIn("FOMC statement of June 12, 2024: neutral tone (+0.10), modal next-meeting outcome hold at 60%.", home)
+        self.assertIn("Neutral FOMC tone, modal outcome is hold at 60%.", home)
+        self.assertIn("FOMC · Jun 12, 2024 · latest read", home)
         self.assertIn('href="/statements/"', home)
         self.assertNotIn("placeholder", home)
 

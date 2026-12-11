@@ -570,9 +570,10 @@ def homepage_blocks(statements: list[Statement]) -> dict[str, str]:
         f'<span class="arc-muted">{signed(s.tone_score)}{f" · {e(s.modal[0])} {pct(s.modal[1])}" if s.modal else ""}</span></li>'
         for s in reversed(statements[-8:])
     )
-    headline = f"FOMC statement of {latest.long_date}: {tone_word(latest)} tone ({signed(latest.tone_score)})"
-    if latest.modal:
-        headline += f", modal next-meeting outcome {latest.modal[0].lower()} at {pct(latest.modal[1])}."
+    # Close in length to the /api/narrative headline that replaces it, to avoid a layout shift.
+    headline = f"{tone_word(latest).capitalize()} FOMC tone"
+    headline += (f", modal outcome is {latest.modal[0].lower()} at {pct(latest.modal[1])}." if latest.modal
+                 else f" ({signed(latest.tone_score)}).")
     return {
         "takeaway": f"FOMC · {e(latest.short_date)} · latest read",
         "headline": e(headline),
