@@ -117,6 +117,12 @@ The implementation is intentionally lean:
   deploy, where the dashboard hides the source entirely.
 - Static homepage/dashboard in `fedwatcher/` deployed at `fedwatcher.ellep.it`, backed
   entirely by the FastAPI API (no stale JSON snapshots).
+- Crawlable statement archive: `scripts/build_seo_pages.py` (stdlib only) reads the database and
+  writes `/statements/` (every analysed FOMC statement since 1994 with tone, section scores, key
+  phrases and nowcast probabilities), one page per statement, `sitemap.xml`, and the prerendered
+  hero and archive list of the homepage (`<!--seo:NAME-->` markers in `fedwatcher/index.html`).
+  Synthetic FakeFed rows are excluded. On the server `scripts/run_seo_pages.sh` runs from cron;
+  `scripts/deploy.sh` leaves the generated files in place.
 - Automated test suite in `tests/`: `test_api.py`, `test_fred_source.py`,
   `test_monitor_fakefed.py`.
 - Deployment tooling: `scripts/deploy.sh` (frontend/backend/FakeFed sync over SSH or

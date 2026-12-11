@@ -3,13 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FedWatcher — A calm interface for reading the Fed.</title>
-  <meta name="description" content="FedWatcher — Fed policy monitor: tone, macro, market-implied moves.">
+  <title>FedWatcher — FOMC Statement Tone Tracker and Fed Rate-Decision Odds</title>
+  <meta name="description" content="FedWatcher reads every FOMC statement, scores its hawkish or dovish tone, joins it with FRED macro data and nowcasts the probabilities of the Fed's next rate move. Archive of statements since 1994.">
+  <link rel="canonical" href="https://fedwatcher.ellep.it/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FedWatcher">
+  <meta property="og:title" content="FedWatcher — FOMC statement tone tracker and Fed rate-decision odds">
+  <meta property="og:description" content="Hawkish/dovish tone of every FOMC statement since 1994, macro context and next-meeting rate-move probabilities.">
+  <meta property="og:url" content="https://fedwatcher.ellep.it/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FedWatcher","url":"https://fedwatcher.ellep.it/","applicationCategory":"FinanceApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Agentic monitor of Federal Reserve communication: scores the tone of FOMC statements, joins it with FRED macro series and nowcasts next-meeting rate-move probabilities.","codeRepository":"https://github.com/LeoPalanca/FEDWatcher","author":[{"@type":"Person","name":"Magon"},{"@type":"Person","name":"Mottinelli"},{"@type":"Person","name":"Palanca","url":"https://ellep.it/"},{"@type":"Person","name":"Pasz"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/fedwatcher.css">
   <link rel="stylesheet" href="/assets/fedwatcher-v2.css">
+  <link rel="stylesheet" href="/assets/archive.css">
 </head>
 <body>
 
@@ -25,6 +34,7 @@
       <a href="#data">Data</a>
       <a href="#method">Method</a>
       <a href="#feed">Feed</a>
+      <a href="/statements/">Archive</a>
       <a href="#selfhost">Run it</a>
     </nav>
     <!-- Filled by explorer.js only when the backend reports FAKEFED_ENABLED=true. -->
@@ -38,13 +48,13 @@
   <section class="hero hero-takeaway">
     <div class="takeaway-line">
       <span class="dot"></span>
-      <span id="hero-takeaway-line">FOMC · latest read</span>
+      <span id="hero-takeaway-line"><!--seo:takeaway-->FOMC · latest read<!--/seo:takeaway--></span>
     </div>
     <div class="takeaway-pills" id="hero-pills">
       <!-- chips rendered by renderNarrative() -->
     </div>
-    <h1 class="takeaway-headline" id="hero-headline">…</h1>
-    <p class="takeaway-body" id="hero-body">…</p>
+    <h1 class="takeaway-headline" id="hero-headline"><!--seo:headline-->FedWatcher: FOMC statement tone and Fed rate-decision odds<!--/seo:headline--></h1>
+    <p class="takeaway-body" id="hero-body">FedWatcher reads the Federal Reserve's communication, joins it with FRED macro series, and projects probabilities over rate-move outcomes. Numbers, sources, no narrative theatre.</p>
   </section>
 
   <!-- §01 OVERVIEW -->
@@ -352,6 +362,8 @@
     <div class="doc-feed-scroll">
       <div class="doc-feed" id="doc-feed"></div>
     </div>
+    <!-- Static, crawlable list of recent statements; filled by scripts/build_seo_pages.py. -->
+    <div class="arc-home"><!--seo:latest--><p><a class="arc-home-more" href="/statements/">FOMC statement archive since 1994 &rarr;</a></p><!--/seo:latest--></div>
   </section>
 
   <!-- §06 RUN IT YOURSELF -->
