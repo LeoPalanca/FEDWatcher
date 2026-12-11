@@ -35,7 +35,9 @@ LOCAL_MODE=false
 DEPLOY_SOURCE=""
 TEMP_DIR=""
 
-FRONTEND_EXCLUDES=(".DS_Store" "proposal/")
+# statements/ and sitemap.xml are generated on the server by scripts/build_seo_pages.py
+# (cron: scripts/run_seo_pages.sh); excluding them also keeps rsync --delete from removing them.
+FRONTEND_EXCLUDES=(".DS_Store" "proposal/" "statements/" "sitemap.xml")
 FAKEFED_EXCLUDES=(".DS_Store")
 BACKEND_EXCLUDES=(
     ".git/"
